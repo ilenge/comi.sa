@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpine Iphones | Commissioner Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #000000; color: #ffffff; }
+        .gold-border { border: 1px solid #d4af37; }
+        .gold-text { color: #d4af37; }
+        .gold-btn { background-color: #d4af37; color: #000; }
+        .gold-btn:hover { background-color: #b8962e; }
+        .glass { background: rgba(20, 20, 20, 0.8); backdrop-filter: blur(10px); border: 1px solid #222; }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <div class="min-h-screen flex flex-col items-center justify-center px-4 py-12">
+        
+        <!-- Header -->
+        <div class="text-center mb-10">
+            <h1 class="text-4xl md:text-6xl font-black tracking-tighter mb-2">
+                ALPINE <span class="gold-text">IPHONES</span>
+            </h1>
+            <p class="text-zinc-500 uppercase tracking-[0.3em] text-xs">Worldwide Commissioner Program</p>
+        </div>
+
+        <!-- Slot Counter -->
+        <div id="counter-card" class="glass p-6 rounded-2xl w-full max-w-md text-center gold-border mb-8">
+            <p class="text-zinc-400 text-sm mb-1 uppercase">Available Slots</p>
+            <h2 id="slot-count" class="text-4xl font-bold">11/15</h2>
+            <p id="slot-msg" class="text-xs mt-2 text-zinc-500">Secure your spot to start earning R200 per sale.</p>
+        </div>
+
+        <!-- Form Section -->
+        <div id="form-container" class="w-full max-w-md">
+            <form id="regForm" class="space-y-4">
+                <div class="space-y-1">
+                    <label class="text-xs font-bold text-zinc-500 ml-1">FULL NAME & SURNAME</label>
+                    <input type="text" id="userName" required placeholder="John Doe" 
+                        class="w-full bg-zinc-900 border border-zinc-800 p-4 rounded-xl focus:outline-none focus:border-yellow-600 transition-all">
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-xs font-bold text-zinc-500 ml-1">EMAIL ADDRESS</label>
+                    <input type="email" id="userEmail" required placeholder="name@example.com" 
+                        class="w-full bg-zinc-900 border border-zinc-800 p-4 rounded-xl focus:outline-none focus:border-yellow-600 transition-all">
+                </div>
+
+                <div class="bg-zinc-900/50 p-4 rounded-xl border border-zinc-800 text-sm">
+                    <p class="font-bold gold-text mb-2"><i class="fas fa-scroll mr-2"></i>TERMS & RULES</p>
+                    <ul class="text-zinc-400 space-y-2">
+                        <li>• Earn **R200** commission per phone.</li>
+                        <li>• Proof of purchase (Screenshot) is required.</li>
+                        <li>• Daily posting is mandatory.</li>
+                    </ul>
+                </div>
+
+                <button type="submit" class="w-full gold-btn font-black py-4 rounded-xl uppercase tracking-widest transition-transform active:scale-95">
+                    Register Now
+                </button>
+            </form>
+        </div>
+
+        <!-- Result Section (Hidden) -->
+        <div id="result-container" class="hidden w-full max-w-md text-center space-y-6">
+            <div class="glass p-8 rounded-3xl gold-border">
+                <div class="w-16 h-16 bg-green-500/20 text-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-check text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">REGISTRATION READY</h3>
+                <p class="text-zinc-400 text-sm mb-6">Your unique agent identity has been generated:</p>
+                
+                <div class="bg-black border border-zinc-800 p-4 rounded-xl mb-6">
+                    <p class="text-xs text-zinc-500 mb-1 uppercase font-bold">Your ID & Registration Code</p>
+                    <div id="final-code" class="text-xl font-mono font-bold gold-text break-all">NAME-0000000000</div>
+                </div>
+
+                <p class="text-xs text-zinc-500 mb-4">Click below to join the WhatsApp group. You must present this code to the admin for confirmation.</p>
+                
+                <a id="whatsapp-link" href="#" target="_blank" class="flex items-center justify-center gap-3 w-full bg-green-600 hover:bg-green-700 text-white font-bold py-4 rounded-xl transition-all">
+                    <i class="fab fa-whatsapp text-xl"></i> JOIN WHATSAPP GROUP
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const currentCount = 11; // Manually update this as people join
+        const maxLimit = 15;
+        const myWhatsApp = "27784174780";
+
+        // Logic for full capacity
+        if (currentCount >= maxLimit) {
+            document.getElementById('form-container').innerHTML = `
+                <div class="text-center p-8 bg-zinc-900 rounded-2xl border border-red-900/50">
+                    <h2 class="text-xl font-bold text-red-500 mb-2">SPACES ARE OUT</h2>
+                    <p class="text-zinc-400 text-sm">The commissioner program is currently full. Spaces will be increased soon.</p>
+                </div>
+            `;
+            document.getElementById('slot-count').innerText = "15/15";
+            document.getElementById('slot-count').classList.add('text-red-500');
+        }
+
+        document.getElementById('regForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nameInput = document.getElementById('userName').value.trim();
+            const emailInput = document.getElementById('userEmail').value;
+            
+            // Generate 10-digit random number
+            const randomNum = Math.floor(1000000000 + Math.random() * 9000000000);
+            
+            // Clean name for code (removes spaces, makes uppercase)
+            const cleanName = nameInput.replace(/\s+/g, '').toUpperCase();
+            const combinedCode = `${cleanName}-${randomNum}`;
+
+            // Switch UI
+            document.getElementById('form-container').classList.add('hidden');
+            document.getElementById('counter-card').classList.add('hidden');
+            document.getElementById('result-container').classList.remove('hidden');
+
+            // Set the Displayed Code
+            document.getElementById('final-code').innerText = combinedCode;
+
+            // Prepare WhatsApp link
+            const waMessage = `Hi Alpine Iphones Worldwide! %0A%0AI want to work as a commissioner.%0A%0A*MY DETAILS:*%0A- Name: ${nameInput}%0A- Email: ${emailInput}%0A- CODE: *${combinedCode}*%0A%0APlease confirm my registration and add me to the group.`;
+            document.getElementById('whatsapp-link').href = `https://wa.me/${myWhatsApp}?text=${waMessage}`;
+        });
+    </script>
+</body>
+</html>
