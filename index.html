@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpine Iphones | Interactive Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; overflow-x: hidden; background: #000; color: #fff; font-family: 'Inter', sans-serif; }
+        
+        /* 3D Moving Background */
+        .bg-3d {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #000 100%);
+            z-index: -1; overflow: hidden;
+        }
+        .orb {
+            position: absolute; width: 400px; height: 400px;
+            background: linear-gradient(135deg, #d4af37 0%, rgba(212,175,55,0) 70%);
+            filter: blur(80px); border-radius: 50%; opacity: 0.2;
+            animation: move 20s infinite alternate;
+        }
+        @keyframes move {
+            from { transform: translate(-10%, -10%) scale(1); }
+            to { transform: translate(20%, 20%) scale(1.2); }
+        }
+
+        .glass { background: rgba(15, 15, 15, 0.8); backdrop-filter: blur(15px); border: 1px solid rgba(212, 175, 55, 0.2); }
+        .gold-text { color: #d4af37; }
+        .hidden { display: none; }
+        
+        /* Smooth Scroll Animation */
+        .step-entry { animation: slideUp 0.5s ease-out forwards; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="bg-3d">
+        <div class="orb"></div>
+        <div class="orb" style="right: -10%; bottom: -10%; animation-delay: -5s; background: linear-gradient(135deg, #777 0%, transparent 70%);"></div>
+    </div>
+
+    <div class="min-h-screen flex items-center justify-center p-6">
+        
+        <!-- MAIN CONTAINER -->
+        <div class="glass w-full max-w-lg rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
+            
+            <!-- STEP 1: REGISTRATION -->
+            <div id="step-1" class="step-entry">
+                <div class="text-center mb-8">
+                    <h1 class="text-3xl font-black italic gold-text mb-2">ALPINE IPHONES</h1>
+                    <p class="text-zinc-500 uppercase tracking-widest text-xs">Join the Elite Team</p>
+                </div>
+                
+                <div class="space-y-4">
+                    <input type="text" id="userName" placeholder="Your Name & Surname" class="w-full bg-zinc-900 border border-zinc-800 p-4 rounded-xl focus:border-yellow-600 outline-none">
+                    <input type="email" id="userEmail" placeholder="Email Account" class="w-full bg-zinc-900 border border-zinc-800 p-4 rounded-xl focus:border-yellow-600 outline-none">
+                    <button onclick="startRegistration()" class="w-full bg-white text-black font-black py-4 rounded-xl uppercase hover:bg-yellow-500 transition-all">
+                        Check Availability
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 2: THE RULES (5 LINES) -->
+            <div id="step-rules" class="hidden step-entry text-center">
+                <h2 class="text-xl font-bold mb-6 gold-text">YOU'RE ALMOST DONE...</h2>
+                <div id="rule-content" class="min-h-[150px] flex items-center justify-center">
+                    <p id="rule-text" class="text-lg font-medium leading-relaxed italic text-white"></p>
+                </div>
+                <div class="mt-8">
+                    <button id="rule-btn" onclick="nextRule()" class="px-10 py-3 bg-zinc-800 border border-zinc-600 rounded-full hover:border-yellow-500 transition-all">
+                        DONE <i class="fas fa-arrow-right ml-2 text-yellow-500"></i>
+                    </button>
+                </div>
+                <div class="flex justify-center gap-2 mt-6">
+                    <div id="dot-1" class="w-2 h-2 rounded-full bg-yellow-500"></div>
+                    <div id="dot-2" class="w-2 h-2 rounded-full bg-zinc-700"></div>
+                    <div id="dot-3" class="w-2 h-2 rounded-full bg-zinc-700"></div>
+                    <div id="dot-4" class="w-2 h-2 rounded-full bg-zinc-700"></div>
+                    <div id="dot-5" class="w-2 h-2 rounded-full bg-zinc-700"></div>
+                </div>
+            </div>
+
+            <!-- STEP 3: FINAL CODE & WHATSAPP -->
+            <div id="step-final" class="hidden step-entry text-center">
+                <div class="mb-6">
+                    <i class="fas fa-certificate text-5xl gold-text mb-4"></i>
+                    <h2 class="text-2xl font-bold">REGISTRATION COMPLETE</h2>
+                </div>
+                
+                <div class="bg-black/50 p-6 rounded-2xl border border-yellow-500/30 mb-6">
+                    <p class="text-xs text-zinc-500 mb-2 uppercase">Official Commissioner ID</p>
+                    <div id="finalCodeDisplay" class="text-2xl font-mono gold-text font-bold tracking-tighter"></div>
+                </div>
+
+                <p class="text-sm text-zinc-400 mb-6">The Admin will verify this code on WhatsApp before adding you to the official group.</p>
+                
+                <a id="waLink" href="#" class="block w-full bg-green-600 py-4 rounded-xl font-bold hover:bg-green-700 transition-all flex items-center justify-center gap-2">
+                    <i class="fab fa-whatsapp text-xl"></i> JOIN GROUP CHAT
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const rules = [
+            "1. You gain R200 commission for every single person you bring who buys a phone.",
+            "2. Sales must be confirmed via a screenshot of the payment sent to admin.",
+            "3. You must keep posting our stock daily on your status and social media.",
+            "4. Alpine Iphones Worldwide has the right to remove inactive members.",
+            "5. Respect all members in the WhatsApp group. Professionalism is key."
+        ];
+
+        let currentRuleIndex = 0;
+        let userData = { name: '', email: '', code: '' };
+
+        function startRegistration() {
+            const name = document.getElementById('userName').value;
+            const email = document.getElementById('userEmail').value;
+
+            if(!name || !email) return alert("Please enter details");
+
+            userData.name = name;
+            userData.email = email;
+            userData.code = name.replace(/\s+/g, '').toUpperCase() + "-" + Math.floor(1000000000 + Math.random() * 9000000000);
+
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-rules').classList.remove('hidden');
+            showRule();
+        }
+
+        function showRule() {
+            const textElement = document.getElementById('rule-text');
+            textElement.style.opacity = 0;
+            setTimeout(() => {
+                textElement.innerText = rules[currentRuleIndex];
+                textElement.style.opacity = 1;
+                // Update dots
+                for(let i=1; i<=5; i++) {
+                    document.getElementById(`dot-${i}`).classList.replace('bg-yellow-500', 'bg-zinc-700');
+                }
+                document.getElementById(`dot-${currentRuleIndex + 1}`).classList.replace('bg-zinc-700', 'bg-yellow-500');
+            }, 200);
+        }
+
+        function nextRule() {
+            currentRuleIndex++;
+            if (currentRuleIndex < rules.length) {
+                showRule();
+            } else {
+                finish();
+            }
+        }
+
+        function finish() {
+            document.getElementById('step-rules').classList.add('hidden');
+            document.getElementById('step-final').classList.remove('hidden');
+            document.getElementById('finalCodeDisplay').innerText = userData.code;
+
+            const msg = `Hello Alpine Iphones! %0A%0AMy name is ${userData.name}. %0AI have read all 5 rules and I am ready to work. %0A%0AMY CODE: *${userData.code}*`;
+            document.getElementById('waLink').href = `https://wa.me/27784174780?text=${msg}`;
+        }
+    </script>
+</body>
+</html>
